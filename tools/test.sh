@@ -29,8 +29,7 @@ help() {
 read_baseurl() {
   if [[ $_config == *","* ]]; then
     # multiple config
-    IFS=","
-    read -ra config_array <<<"$_config"
+    IFS="," read -ra config_array <<<"$_config"
 
     # reverse loop the config files
     for ((i = ${#config_array[@]} - 1; i >= 0; i--)); do
